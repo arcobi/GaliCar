@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <ul>
+    <li>nome: {{object.nome}}</li>
+    <li>cognome: {{object.cognome}}</li>
+    <li>eta: {{object.eta}}</li>
+    <li>{{object.classe}}{{object.sezione}}</li>
+  </ul>
+  Amici:
+  <ul>
+    {% for amico in object.amici %}
+      {{amico.nome}} {{amico.cognome}}
+    {% endfor %}
+  </ul>
+{% endblock %}

@@ -1,3 +1,8 @@
 from django.shortcuts import render
 
-# Create your views here.
+## TODO:
+#  models: chat, messaggio
+#  views: send message ecc
+#  templates: view chat
+
+# WEBSOCKETS

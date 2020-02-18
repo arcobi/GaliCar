@@ -1,5 +1,7 @@
 from django.urls import path
 
-urlpatterns = [
+from .views import *
 
+urlpatterns = [
+    path('profilo', Profilo.as_view()),
 ]
