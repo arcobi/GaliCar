@@ -6,7 +6,7 @@ from django.core.validators import MaxValueValidator, MinValueValidator
 #TODO:
 #studente -> posizioni
 #studente -> tragitti
-#IMPOSTAZIONI
+#NOTIFICHE
 
 
 class Studente(models.Model):
@@ -19,3 +19,17 @@ class Studente(models.Model):
     sezione = models.CharField(max_length=1)
 
     amici = models.ManyToManyField('Studente')
+
+    primo_accesso = models.BooleanField(default=False)
+
+     #notifiche
+
+class Impostazioni:
+    studente = models.ForeignKey(Studente, on_delete=models.CASCADE)
+
+    mostra_eta = models.BooleanField(default=True)
+    mostra_nome = models.BooleanField(default=True)
+    mostra_mezzo = models.BooleanField(default=True)
+
+    letto_privacy = models.BooleanField(default=False)
+    cambiato_password = models.BooleanField(default=False)
