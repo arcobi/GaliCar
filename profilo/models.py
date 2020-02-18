@@ -17,6 +17,7 @@ class Studente(models.Model):
     eta = models.IntegerField(validators=[MaxValueValidator(20), MinValueValidator(12)], null=True)
     classe = models.IntegerField(validators=[MaxValueValidator(5), MinValueValidator(1)])
     sezione = models.CharField(max_length=1)
+    email = models.EmailField()
 
     amici = models.ManyToManyField('Studente')
 
