@@ -21,5 +21,5 @@ class Profilo(DetailView):
     model = Studente
     template_name= "profilo.html"
     def get_context_data(self, **kwargs):
-        context = super(DettagliCorso, self).get_context_data(**kwargs)
+        context = super(Profilo, self).get_context_data(**kwargs)
         return context

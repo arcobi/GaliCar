@@ -9,8 +9,10 @@
   </ul>
   Amici:
   <ul>
-    {% for amico in object.amici %}
+    {% for amico in object.amici.all %}
       {{amico.nome}} {{amico.cognome}}
+    {% empty %}
+      Non ha amici
     {% endfor %}
   </ul>
 {% endblock %}
