@@ -1,18 +1,18 @@
 {% extends 'base.html' %}
 
 {% block content %}
-  <ul>
-    <li>nome: {{object.nome}}</li>
-    <li>cognome: {{object.cognome}}</li>
-    <li>eta: {{object.eta}}</li>
-    <li>{{object.classe}}{{object.sezione}}</li>
-  </ul>
-  Amici:
+    <p>
+      <h2>{{object.nome}} {{object.cognome}}</h2>
+      eta: {{object.eta}} anni, classe {{object.classe}}{{object.sezione}}
+  </p>
+  Amici: (togli)
   <ul>
     {% for amico in object.amici.all %}
       {{amico.nome}} {{amico.cognome}}
     {% empty %}
       Non ha amici
     {% endfor %}
-  </ul>
+    <br>
+    <a class="uk-button uk-button-secondary uk-margin">Impostazioni</a>
+    <a class="uk-button uk-button-secondary ">I tuoi tragitti</a>
 {% endblock %}
