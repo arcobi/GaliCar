@@ -22,4 +22,10 @@ class Profilo(DetailView):
     template_name = "profilo.html"
     def get_context_data(self, **kwargs):
         context = super(Profilo, self).get_context_data(**kwargs)
+        context["studente"] = Studente.objects.get(utente=self.request.user)
         return context
+
+class PrimoAccesso(UpdateView):
+    model = Studente
+    fields = ['nome', 'cognome', 'eta', 'classe', 'sezione', 'email']
+    template_name = "registration/register.html"

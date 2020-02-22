@@ -12,12 +12,12 @@ from django.core.validators import MaxValueValidator, MinValueValidator
 class Studente(models.Model):
     utente = models.ForeignKey('auth.User', on_delete=models.CASCADE)
     nome = models.CharField(max_length=100)
-    cognome = models.CharField(max_length=100)
+    cognome = models.CharField(max_length=100, blank=True)
 
     eta = models.IntegerField(validators=[MaxValueValidator(20), MinValueValidator(12)], null=True)
     classe = models.IntegerField(validators=[MaxValueValidator(5), MinValueValidator(1)])
     sezione = models.CharField(max_length=1)
-    email = models.EmailField()
+    email = models.EmailField(null=True)
 
     amici = models.ManyToManyField('Studente')
 

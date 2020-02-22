@@ -51,6 +51,8 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'GaliCar.middleware.LoginRequiredMiddleware',
+    'GaliCar.middleware.StudenteExistsMiddleware',
 ]
 
 ROOT_URLCONF = 'GaliCar.urls'
@@ -127,3 +129,12 @@ STATICFILES_DIRS = (
   os.path.join(SITE_ROOT, 'static/'),
   os.path.join(BASE_DIR, 'profilo/static/'),
 )
+
+
+LOGIN_REDIRECT_URL = '/'
+LOGOUT_REDIRECT_URL = '/accounts/login'
+
+LOGIN_EXEMPT_URLS = [
+    'accounts/login',
+    'accounts/logout'
+]
