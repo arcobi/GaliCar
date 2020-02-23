@@ -11,4 +11,5 @@ urlpatterns = [
     path('accounts/login/', auth_views.LoginView.as_view()),
     path('accounts/logout', auth_views.LogoutView.as_view()),
     path('accounts/registration/<int:pk>', PrimoAccesso.as_view()),
+    path('conferma/email', ConfermaEmail.as_view()),
 ]

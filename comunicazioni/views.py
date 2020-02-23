@@ -15,4 +15,4 @@ from profilo.models import *
 
 class Home(View):
     def get(self, request):
-        return render(request, "home.html", {"studente": Studente.objects.get(self.request.user)})
+        return render(request, "home.html", {"studente": Studente.objects.get(utente=self.request.user)})

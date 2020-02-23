@@ -10,12 +10,25 @@ from django.views.generic.list import ListView
 from django.views.generic.detail import DetailView
 from django.core.paginator import Paginator
 
+from django import forms
+from django.forms.models import modelform_factory
+from .forms import *
+
+from datetime import datetime, timedelta
+from random import choice
+import string
+
 
 ## TODO:
 #  implementa visualizzazione profilo (proprio e altruo)
 #  implementa cambiamento di impostazioni
 #  implementa richieste di contatto
 #  models: studente, richieste di contatto
+#  send mail
+
+class ModelFormWidgetMixin(object):
+    def get_form_class(self):
+        return modelform_factory(self.model, fields=self.fields, widgets=self.widgets)
 
 class Profilo(DetailView):
     model = Studente
@@ -25,7 +38,38 @@ class Profilo(DetailView):
         context["studente"] = Studente.objects.get(utente=self.request.user)
         return context
 
-class PrimoAccesso(UpdateView):
+class PrimoAccesso(ModelFormWidgetMixin, UpdateView):
     model = Studente
     fields = ['nome', 'cognome', 'eta', 'classe', 'sezione', 'email']
     template_name = "registration/register.html"
+    widgets = {
+        "nome": forms.TextInput(attrs={'placeholder': 'nome', 'class': 'uk-input uk-form-width-large'}),
+        "cognome": forms.TextInput(attrs={'placeholder': 'cognome', 'class': 'uk-input uk-form-width-large'}),
+        "eta": forms.NumberInput(attrs={'placeholder': 'età', 'class': 'uk-input uk-form-width-medium'}),
+        "classe": forms.NumberInput(attrs={'placeholder': 'classe', 'class': 'uk-input uk-form-width-medium'}),
+        "sezione": forms.TextInput(attrs={'placeholder': 'sezione', 'class': 'uk-input uk-form-width-medium'}),
+        "email": forms.EmailInput(attrs={'placeholder': 'email', 'class': 'uk-input'}),
+    }
+    def form_valid(self, form):
+        self.object.primo_accesso = True
+        self.object.save()
+        studente = Studente.objects.get(utente=self.request.user)
+        codice =  "".join(choice(string.ascii_letters) for x in range(8)).capitalize()
+        VerificaEmail.objects.create(studente=studente, codice=codice)
+        #SEND MAIL
+        return redirect("/conferma/email")
+
+class ConfermaEmail(FormView):
+    form_class = VerificaEmailForm
+    success_url = '/?message=email_success'
+    template_name = "registration/confermamail.html"
+    def form_valid(self, form):
+        codice = form.cleaned_data["codice"]
+        studente = Studente.objects.get(utente=self.request.user)
+        dt = datetime.now()
+        if VerificaEmail.objects.filter(studente=studente, data__range=(dt-timedelta(minutes=15), dt), codice__iexact=codice).count() > 0:
+            studente.email_confermata = True
+            studente.save()
+            return super().form_valid(form)
+        form.add_error("codice", "Codice errato o scaduto")
+        return super(ConfermaEmail, self).form_invalid(form)

@@ -1,6 +1,47 @@
 {% extends 'base.html' %}
 
 {% block content %}
-{{form.as_p}}
-
+<h2>Completa il tuo profilo</h2>
+<form class="uk-grid-small" uk-grid method="post">
+  {% csrf_token %}
+  <div class="uk-width-1-2@s">
+    <label class="uk-form-label">Nome</label>
+    <div class="uk-form-controls">
+      {{form.nome}}
+    </div>
+  </div>
+  <div class="uk-width-1-2@s">
+    <label class="uk-form-label">Cognome</label>
+    <div class="uk-form-controls">
+      {{form.cognome}}
+    </div>
+  </div>
+  <div class="uk-width-1-3@s">
+    <label class="uk-form-label">Età</label>
+    <div class="uk-form-controls">
+      {{form.eta}}
+    </div>
+  </div>
+  <div class="uk-width-1-3@s">
+    <label class="uk-form-label">Sezione</label>
+    <div class="uk-form-controls">
+      {{form.sezione}}
+    </div>
+  </div>
+  <div class="uk-width-1-3@s">
+    <label class="uk-form-label">Classe</label>
+    <div class="uk-form-controls">
+      {{form.classe}}
+    </div>
+  </div>
+  <div class="uk-width-1-1@s">
+    <label class="uk-form-label">Email</label>
+    <div class="uk-form-controls">
+      {{form.email}}
+    </div>
+  </div>
+  <div>
+  <input type="submit" method="post" name="Continua" class="uk-button uk-button-primary">
+  <div>
+</form>
 {% endblock %}

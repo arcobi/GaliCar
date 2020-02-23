@@ -22,10 +22,11 @@ class Studente(models.Model):
     amici = models.ManyToManyField('Studente')
 
     primo_accesso = models.BooleanField(default=False)
+    email_confermata = models.BooleanField(default=False)
 
      #notifiche
 
-class Impostazioni:
+class Impostazioni(models.Model):
     studente = models.ForeignKey(Studente, on_delete=models.CASCADE)
 
     mostra_eta = models.BooleanField(default=True)
@@ -34,3 +35,8 @@ class Impostazioni:
 
     letto_privacy = models.BooleanField(default=False)
     cambiato_password = models.BooleanField(default=False)
+
+class VerificaEmail(models.Model):
+    studente = models.ForeignKey(Studente, on_delete=models.CASCADE)
+    data = models.DateTimeField(auto_now_add=True)
+    codice = models.CharField(max_length=8)

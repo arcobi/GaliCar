@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Conferma Email</h2>
+
+<form method="post">
+  {% csrf_token %}
+  {% if form.errors %}
+  <div class="uk-alert uk-alert-danger">
+    Codice Errato
+  </div>
+  {% endif %}
+  <div class="uk-margin">
+    <label class="uk-form-label">Codice</label>
+    <div class="uk-form-controls">
+      {{form.codice}}
+    </div>
+  </div>
+  <input type="submit" method="post" name="Continua" class="uk-button uk-button-primary">
+</form>
+
+{% endblock %}
