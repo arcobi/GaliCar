@@ -5,7 +5,7 @@
   <head>
     <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Profilo</title>
+    <title>{% block title %}{% endblock %}</title>
     <link rel="stylesheet" href="{% static 'css/uikit.min.css' %}" />
     <script src="{% static 'js/uikit.min.js' %}"></script>
     <script src="{% static 'js/uikit-icons.min.js' %}"></script>
@@ -21,20 +21,19 @@
                         <a>Profilo</a>
                         <div class="uk-navbar-dropdown">
                             <ul class="uk-nav uk-navbar-dropdown-nav">
-                              <li><a href="/profilo/{{studente.utente.id}}">Profilo</a></li>
+                              <li><a href="/profilo/{{studente.id}}">Profilo</a></li>
                                 <li><a href="#">Privacy</a></li>
                                 <li class="uk-nav-divider"></li>
                                 <li><a href="#">Sviluppatori</a></li>
                                 <li><a href="#">Changelog</a></li>
                                 <li class="uk-nav-divider"></li>
-                                <li><a href="#">Parla con lo staff</a></li>
+                                <li><a href="/staff">Parla con lo staff</a></li>
                             </ul>
                         </div>
                     </li>
                 </ul>
             </div>
         </nav>
-
   <div class="uk-container">
     {% block content %}
 

@@ -35,6 +35,9 @@ class StudenteExistsMiddleware:
         return response
 
     def process_view(self, request, view_func, view_args, view_kwargs):
+        assert hasattr(request, 'user')
+        if not request.user.is_authenticated:
+            return None
         if Studente.objects.filter(utente=request.user).count() == 0:
             studente = Studente.objects.create(
                                                utente=request.user,
