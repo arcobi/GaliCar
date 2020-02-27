@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h3>Aggiungi posizione al tuo account</h3>
+<form class="uk-form">
+  <div class="uk-form-controls uk-margin">
+    <label for="adress">Indirizzo</label>
+<input type="text" id="adress" class="uk-input" placeholder="Indirizzo">
+</div>
+<button type="button" name="button" onclick="cerca()" class="uk-button uk-button-primary">Cerca</button>
+<button type="button" name="button" onclick="posizione()" class="uk-button uk-button-secondary">Usa Posizione</button>
+<div id="coordinates">
+</div>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+<script type="text/javascript">
+function cerca() {
+  var settings = {
+    "async": true,
+    "crossDomain": true,
+    "url": "https://us1.locationiq.com/v1/search.php?key=LOCATIONIQ_KEY_REMOVED&q=" + $("#adress").val() + "&format=json",
+    "method": "GET"
+  }
+  $.ajax({
+    url: "https://us1.locationiq.com/v1/search.php?key=LOCATIONIQ_KEY_REMOVED&q=" + $("#adress").val() + "&format=json",
+    method: "GET",
+    success: function(response){
+      content = '<table class="uk-table uk-table-hover uk-table-divider"><thead><tr><td>Posizione</td></td></td></tr></thead><tbody>'
+      for (var i = 0; i < response.length; i++) {
+        content += "<tr><td>"
+        content += response[i].display_name + " (" + response[i].class + ")</td>";
+        content += '<td><a href="" class="uk-button uk-button-primary">Aggiungi</a></td></tr>'
+    }
+    content += "</tbody></table>"
+      $('#coordinates').html(content)
+      console.log(response);
+    },
+    error: function(xhr, status, error) {
+      if(xhr.status==404) {
+        $('#coordinates').html('<div class="uk-alert uk-alert-danger uk-margin"><p>Non sono stati trovati posti con questo nome. Cerca di scrivere l\'indirizzo in Inglese</p></div>')
+    }
+
+    }
+
+  });
+}
+function posizione() {
+  navigator.geolocation.getCurrentPosition(showPosition);
+}
+function showPosition(position) {
+  var settings = {
+  "async": true,
+  "crossDomain": true,
+  "url": "https://us1.locationiq.com/v1/reverse.php?key=LOCATIONIQ_KEY_REMOVED&lat=" + position["coords"].latitude + "&lon=" + position["coords"].longitude + "&format=json",
+  "method": "GET"
+}
+$.ajax(settings).done(function (response) {
+    content = '<table class="uk-table uk-table-hover uk-table-divider"><thead><tr><td>Posizione</td></td></td></tr></thead><tbody>'
+    content += '<tr><td>' + response.display_name + '</td><td><a href="" class="uk-button uk-button-primary">Aggiungi</a></td></tr></tbody></table>'
+  $('#coordinates').html(content)
+});
+
+
+}
+</script>
+
+{% endblock %}

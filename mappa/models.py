@@ -6,7 +6,7 @@ class Posizione(models.Model):
     studente = models.ForeignKey(Studente, on_delete=models.CASCADE)
     lat = models.DecimalField(max_digits=9, decimal_places=7)
     lon = models.DecimalField(max_digits=9, decimal_places=7)
-    nome = models.CharField(max_length=100)
+    nome = models.CharField(max_length=200)
 
 class Tragitto(models.Model):
     partenza = models.ForeignKey(Posizione, on_delete=models.CASCADE, related_name="partenza")
