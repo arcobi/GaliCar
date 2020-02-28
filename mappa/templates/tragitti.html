@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h3 class="uk-margin">Le tue posizioni</h3>
+<a href="/aggiungi/posizione" class="uk-button uk-button-secondary">Aggiungi Posizione</a>
+<table class="uk-table uk-table-hover uk-table-divider uk-margin">
+    <thead>
+        <tr>
+            <th>Nome</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+      {% for tragitto in object_list  %}
+        <tr>
+            <td>{{tragitto.partenza.nome}} - {{tragitto.arrivo.nome}}  ({{tragitto.orario_partenza}}) </td>
+            <td><a href="/elimina/tragitto/{{posizione.id}}" class="uk-button uk-button-danger">Elimina</a></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

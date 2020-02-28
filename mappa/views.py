@@ -2,6 +2,7 @@ from decimal import Decimal
 
 from profilo.models import Studente
 from .models import *
+from .forms import CreaTragittoForm
 
 from django.shortcuts import render, redirect
 from django.views.generic.list import ListView
@@ -28,7 +29,24 @@ class ListaPosizioni(ListView):
         qs = super().get_queryset()
         return qs.filter(studente=Studente.objects.get(utente=self.request.user))
 
+class ListaTragitti(ListView):
+    model = Tragitto
+    template_name = "tragitti.html"
+    def get_queryset(self):
+        qs = super().get_queryset()
+        return qs.filter(studente=Studente.objects.get(utente=self.request.user))
+
 class EliminaPosizione(DeleteView):
     model = Posizione
     template_name = "elimina_posizione.html"
     success_url = "/posizioni"
+
+class AggiungiTragitto(View):
+    def get(self, request):
+        form = CreaTragittoForm(studente=Studente.objects.get(utente=request.user))
+        return render(request, "aggiungi_tragitto.html", {"form": form})
+
+class EliminaTragitto(DeleteView):
+    model = Tragitto
+    template_name = "elimina_tragitto.html"
+    success_url = "/tragitti"
