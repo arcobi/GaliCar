@@ -28,7 +28,11 @@ function cerca() {
       for (var i = 0; i < response.length; i++) {
         content += "<tr><td>"
         content += response[i].display_name + " (" + response[i].class + ")</td>";
-        content += '<td><a href="" class="uk-button uk-button-primary">Aggiungi</a></td></tr>'
+        {% if next %}
+        content += '<td><a href="/aggiungi/posizione?lat=' + response[i].lat + '&lon=' + response[i].lon + '&name=' + response[i].display_name + '&next={{next}}' +'" class="uk-button uk-button-primary">Aggiungi</a></td></tr>'
+        {% else %}
+        content += '<td><a href="/aggiungi/posizione?lat=' + response[i].lat + '&lon=' + response[i].lon + '&name=' + response[i].display_name + '" class="uk-button uk-button-primary">Aggiungi</a></td></tr>'
+        {% endif %}
     }
     content += "</tbody></table>"
       $('#coordinates').html(content)
@@ -55,7 +59,11 @@ function showPosition(position) {
 }
 $.ajax(settings).done(function (response) {
     content = '<table class="uk-table uk-table-hover uk-table-divider"><thead><tr><td>Posizione</td></td></td></tr></thead><tbody>'
-    content += '<tr><td>' + response.display_name + '</td><td><a href="" class="uk-button uk-button-primary">Aggiungi</a></td></tr></tbody></table>'
+      {% if next %}
+        content += '<tr><td>' + response.display_name + '</td><td><a href="/aggiungi/posizione?lat=' + response.lat + '&lon=' + response.lon + '&name=' + response.display_name + '&next={{next}}' + '" class="uk-button uk-button-primary">Aggiungi</a></td></tr></tbody></table>'
+      {% else %}
+      content += '<tr><td>' + response.display_name + '</td><td><a href="/aggiungi/posizione?lat=' + response.lat + '&lon=' + response.lon + '&name=' + response.display_name + '" class="uk-button uk-button-primary">Aggiungi</a></td></tr></tbody></table>'
+      {% endif %}
   $('#coordinates').html(content)
 });
 
