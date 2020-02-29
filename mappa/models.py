@@ -29,7 +29,7 @@ class Tragitto(models.Model):
     orario_arrivo = models.TimeField()
     giorni = models.ManyToManyField(Giorno)
     si_ripete = models.BooleanField()
-    data = models.DateField()
+    data = models.DateField(null=True, blank=True)
 
     def __str__(self):
         return "{}-{} ({})".format(self.partenza.nome, self.arrivo.nome, self.orario_partenza)
