@@ -16,6 +16,10 @@
             <td>{{posizione.nome}}</td>
             <td><a href="/elimina/posizione/{{posizione.id}}" class="uk-button uk-button-danger">Elimina</a></td>
         </tr>
+        {% empty %}
+        <tr>
+          <td>Non hai ancora aggiunto posizioni</td>
+        </tr>
         {% endfor %}
     </tbody>
 </table>

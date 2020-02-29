@@ -22,13 +22,14 @@ class Posizione(models.Model):
         return self.nome
 
 class Tragitto(models.Model):
+    studente = models.ForeignKey(Studente, on_delete=models.CASCADE)
     partenza = models.ForeignKey(Posizione, on_delete=models.CASCADE, related_name="partenza")
     arrivo = models.ForeignKey(Posizione, on_delete=models.CASCADE, related_name="arrivo")
     capienza = models.IntegerField()
     orario_partenza = models.TimeField()
     orario_arrivo = models.TimeField()
     giorni = models.ManyToManyField(Giorno)
-    si_ripete = models.BooleanField()
+    si_ripete = models.BooleanField(default=False)
     data = models.DateField(null=True, blank=True)
 
     def __str__(self):

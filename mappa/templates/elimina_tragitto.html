@@ -3,7 +3,7 @@
 {% block content %}
 <form method="post">
   {% csrf_token %}
-  <p>Vuoi veramente eliminare "{{object.nome}}"</p>
+  <p>Vuoi veramente eliminare il tragitto "{{object.partenza}} - {{object.arrivo}} ({{object.orario_partenza}})"</p>
   <input type="submit" name="Elimina" class="uk-button uk-button-danger">
 </form>
 
