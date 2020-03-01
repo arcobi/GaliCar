@@ -20,6 +20,7 @@ class AggiungiPosizione(View):
             return redirect(next) if next else redirect('/posizioni')
         return render(request, "aggiungi_posizione.html", {"next": next})
 
+#implementa next
 class AggiungiTragitto(View):
     def get(self, request):
         form = CreaTragittoForm(studente=Studente.objects.get(utente=request.user))
@@ -58,3 +59,8 @@ class EliminaTragitto(DeleteView):
     model = Tragitto
     template_name = "elimina_tragitto.html"
     success_url = "/tragitti"
+
+class Mappa(View):
+    def get(self, request):
+        tragitti = Tragitto.objects.all()
+        return render(request, "mappa.html", {"tragitti": tragitti})

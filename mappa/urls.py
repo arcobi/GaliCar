@@ -9,4 +9,5 @@ urlpatterns = [
     path('tragitti', ListaTragitti.as_view()),
     path('elimina/posizione/<int:pk>', EliminaPosizione.as_view()),
     path('elimina/tragitto/<int:pk>', EliminaTragitto.as_view()),
+    path('mappa', Mappa.as_view()),
 ]
