@@ -1,5 +1,8 @@
 {% extends 'base.html' %}
 
+{% load map_utils %}
+{% load static %}
+
 {% block content %}
 
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.6.0/dist/leaflet.css"
@@ -12,7 +15,7 @@
   <div id="mappa" class="uk-height-large"></div>
 
   <script>
-    var mymap = L.map('mappa').setView([51.505, -0.09], 13);
+    var mymap = L.map('mappa').setView([43.110880, 12.394110], 14);
     L.tileLayer('https://api.mapbox.com/styles/v1/{id}/tiles/{z}/{x}/{y}?access_token=MAPBOX_TOKEN_REMOVED', {
     attribution: 'Map data &copy; <a href="https://www.openstreetmap.org/">OpenStreetMap</a> contributors, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC-BY-SA</a>, Imagery © <a href="https://www.mapbox.com/">Mapbox</a>',
     maxZoom: 18,
@@ -21,6 +24,11 @@
     zoomOffset: -1,
     accessToken: 'MAPBOX_TOKEN_REMOVED'
 }).addTo(mymap);
+    {% for tragitto in tragitti %}
+    var marker = L.marker([{{tragitto.partenza.lat|convert_number}}, {{tragitto.partenza.lon|convert_number}}], {
+}).addTo(mymap);
+marker.bindPopup("Va verso {{tragitto.arrivo|reduce}}<br><a href='/profilo/{{tragitto.studente.id}}'>Contatta</a>");
+    {% endfor %}
   </script>
 
 {% endblock %}

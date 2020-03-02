@@ -63,4 +63,6 @@ class EliminaTragitto(DeleteView):
 class Mappa(View):
     def get(self, request):
         tragitti = Tragitto.objects.all()
+        if tragitti.count() == 0:
+            return redirect("/cerca")
         return render(request, "mappa.html", {"tragitti": tragitti})
