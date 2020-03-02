@@ -1,8 +1,10 @@
 from decimal import Decimal
+import datetime
+import math
 
 from profilo.models import Studente
 from .models import *
-from .forms import CreaTragittoForm
+from .forms import CreaTragittoForm, CercaPassaggioForm
 
 from django.shortcuts import render, redirect
 from django.views.generic.list import ListView
@@ -66,3 +68,42 @@ class Mappa(View):
         if tragitti.count() == 0:
             return redirect("/cerca")
         return render(request, "mappa.html", {"tragitti": tragitti})
+
+def distanza(x1, y1, x2, y2):
+    return math.sqrt((x1-x2)**2 + (y1-y2)**2)
+
+def e_contenuto(x, y, pa_x, pa_y, ar_x, ar_y, delta):
+    #per 42gradi di latitudine
+    lat_constant = Decimal(111.073)
+    lon_constant = Decimal(82.851)
+    pa_x_km = pa_x / lat_constant
+    ar_x_km = ar_x / lat_constant
+    x_km = x / lat_constant
+    pa_y_km = pa_y / lon_constant
+    ar_y_km = ar_y / lon_constant
+    y_km = y /lon_constant
+    return distanza(x_km, y_km, pa_x_km, pa_y_km) + distanza(x_km, y_km, ar_x_km, ar_y_km) <= distanza(ar_x_km, ar_y_km, pa_x_km, pa_y_km) + delta + 3
+
+class Cerca(View):
+    def get(self, request):
+        return render(request, "cerca.html", {"form": CercaPassaggioForm(Studente.objects.get(utente=request.user))})
+    def post(self, request):
+        studente = Studente.objects.get(utente=request.user)
+        form = CercaPassaggioForm(studente, request.POST)
+        tragitti = Tragitto.objects.all()
+        if form.is_valid():
+            cleaned_data = form.cleaned_data
+            if cleaned_data["data"]:
+                tragitti = tragitti.filter(data=cleaned_data["data"])
+            if cleaned_data["ora"]:
+                limite_inferiore = cleaned_data["data"]-cleaned_data["delta_minuti"]
+                limite_superiore = cleaned_data["data"]+cleaned_data["delta_minuti"]
+                tragitti = tragitti.filter(orario_partenza__lt=(limite_inferiore).time(), orario_partenza__gt=(limite_inferiore).time())
+            if cleaned_data["partenza"]:
+                punto = cleaned_data["partenza"]
+                tragitti = [tragitto for tragitto in tragitti if e_contenuto(punto.lat, punto.lon, tragitto.partenza.lat, tragitto.partenza.lon, tragitto.arrivo.lat, tragitto.arrivo.lon, cleaned_data["delta_kilometri"])]
+            if cleaned_data["arrivo"]:
+                punto = cleaned_data["arrivo"]
+                tragitti = [tragitto for tragitto in tragitti if e_contenuto(punto.lat, punto.lon, tragitto.partenza.lat, tragitto.partenza.lon, tragitto.arrivo.lat, tragitto.arrivo.lon, cleaned_data["delta_kilometri"])]
+            return render(request, "mappa.html", {"tragitti": tragitti})
+        return render(request, "cerca.html", {"form": form})

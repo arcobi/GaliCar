@@ -10,4 +10,5 @@ urlpatterns = [
     path('elimina/posizione/<int:pk>', EliminaPosizione.as_view()),
     path('elimina/tragitto/<int:pk>', EliminaTragitto.as_view()),
     path('mappa', Mappa.as_view()),
+    path('cerca', Cerca.as_view()),
 ]

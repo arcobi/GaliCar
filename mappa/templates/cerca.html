@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<link rel="stylesheet" href="//code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+<script src="https://code.jquery.com/jquery-1.12.4.js"></script>
+<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+
+<h3>Cerca un passaggio</h3>
+<p>Spiegazione (da scrivere)</p>
+{% if form.errors %}
+  {% for error in form.non_field_errors %}
+    <div class="uk-alert uk-alert-danger uk-margin">
+      <strong>{{ error|escape }}</strong>
+    </div>
+    {% endfor %}
+{% endif %}
+<form class="uk-form uk-grid-small" method="post" uk-grid>
+  {% csrf_token %}
+  <div class="uk-width-2-5 uk-form-controls">
+    <label for="id_arrivo">Data</label>
+    {{form.data}}
+  </div>
+  <div class="uk-width-2-5 uk-form-controls">
+    <label for="id_arrivo">Ora</label>
+    {{form.ora}}
+  </div>
+  <div class="uk-width-1-5 uk-form-controls">
+    <label for="id_arrivo">Delta</label>
+    {{form.delta_minuti}}
+  </div>
+  <div class="uk-width-2-5 uk-form-controls">
+    <label for="id_arrivo">Partenza</label>
+    {{form.partenza}}
+  </div>
+  <div class="uk-width-2-5 uk-form-controls">
+    <label for="id_arrivo">Arrivo</label>
+    {{form.arrivo}}
+  </div>
+  <div class="uk-width-1-5 uk-form-controls">
+    <label for="id_arrivo">Delta</label>
+    {{form.delta_kilometri}}
+  </div>
+  <input type="submit" name="Cerca" class="uk-button uk-button-primary">
+
+  <script type="text/javascript">
+    $( function() {
+      $.datepicker.regional['it'] = {
+          closeText: 'Chiudi',
+          prevText: '&#x3c;Prec',
+          nextText: 'Succ&#x3e;',
+          currentText: 'Oggi',
+          monthNames: ['Gennaio', 'Febbraio', 'Marzo', 'Aprile', 'Maggio', 'Giugno',
+              'Luglio', 'Agosto', 'Settembre', 'Ottobre', 'Novembre', 'Dicembre'],
+          monthNamesShort: ['Gen', 'Feb', 'Mar', 'Apr', 'Mag', 'Giu',
+              'Lug', 'Ago', 'Set', 'Ott', 'Nov', 'Dic'],
+  dayNames: ['Domenica', 'Luned&#236', 'Marted&#236', 'Mercoled&#236',
+  'Gioved&#236', 'Venerd&#236', 'Sabato'],
+          dayNamesShort: ['Dom', 'Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab'],
+          dayNamesMin: ['Do', 'Lu', 'Ma', 'Me', 'Gi', 'Ve', 'Sa'],
+          weekHeader: 'Sm',
+          dateFormat: 'dd/mm/yy',
+          firstDay: 1,
+          isRTL: false,
+          showMonthAfterYear: false,
+          yearSuffix: ''
+      };
+      $.datepicker.setDefaults($.datepicker.regional['it']);
+      $( "#id_data" ).datepicker();
+      $("#giorno").toggle();
+    } );
+    $("#id_si_ripete").change(function() {
+      $("#giorno").toggle();
+      $("#data").toggle()
+
+  });
+  </script>
+
+{% endblock %}
