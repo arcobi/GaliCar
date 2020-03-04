@@ -78,3 +78,14 @@ class ConfermaEmail(FormView):
             return super().form_valid(form)
         form.add_error("codice", "Codice errato o scaduto")
         return super(ConfermaEmail, self).form_invalid(form)
+
+class NuovaFotoProfilo(UpdateView):
+    model = Studente
+    fields = ["foto_profilo"]
+    success_url = "/profilo"
+    template_name = "foto_profilo.html"
+
+    def get_context_data(self, **kwargs):
+        context = super(UpdateView, self).get_context_data(**kwargs)
+        context["studente"] = Studente.objects.get(utente=self.request.user)
+        return context

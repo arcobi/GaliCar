@@ -5,9 +5,12 @@
         <p>
       eta: {{object.eta}} anni, classe {{object.classe}}{{object.sezione}}
         </p>
+        <img src="{{ object.foto_profilo.url }}" alt="...">
     {% if object.email_confermata == False and studente != None %}
     <a href="/accounts/registration/{{object.id}}">Verifica Mail</a>
     {% endif %}
+
+    <a href="/aggiungi/foto_profilo/{{object.id}}" class="uk-link">Cambia foto profilo</a>
     <div class="uk-grid-medium" uk-grid>
     <div class="uk-card uk-card-default uk-width-1-3@m">
     <div class="uk-card-footer">

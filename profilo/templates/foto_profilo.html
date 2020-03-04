@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h3>Cambia la tua foto profilo</h3>
+<form class="uk-form-controls" action="" method="post" enctype="multipart/form-data">
+  {% csrf_token %}
+  <div class="uk-margin">
+  <div uk-form-custom>
+    {{form.foto_profilo}}
+    <span class="uk-button uk-link">Scegli il file</span>
+  </div>
+  </div>
+  <input type="submit" name="Invia" class="uk-button uk-button-secondary">
+</form>
+
+{% endblock %}
