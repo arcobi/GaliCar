@@ -30,9 +30,14 @@ class ModelFormWidgetMixin(object):
     def get_form_class(self):
         return modelform_factory(self.model, fields=self.fields, widgets=self.widgets)
 
+class ProprioProfilo(View):
+    def get(self, request):
+        studente = Studente.objects.get(utente=request.user)
+        return render(request, "profilo.html", {"object": studente})
+
 class Profilo(DetailView):
-    model = Studente
     template_name = "profilo.html"
+    model = Studente
     def get_context_data(self, **kwargs):
         context = super(Profilo, self).get_context_data(**kwargs)
         context["studente"] = Studente.objects.get(utente=self.request.user)

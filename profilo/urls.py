@@ -8,6 +8,7 @@ from .views import *
 
 urlpatterns = [
     path('profilo/<int:pk>', Profilo.as_view()),
+    path('profilo', ProprioProfilo.as_view()),
     path('accounts/login/', auth_views.LoginView.as_view()),
     path('accounts/logout', auth_views.LogoutView.as_view()),
     path('accounts/registration/<int:pk>', PrimoAccesso.as_view()),
