@@ -6,10 +6,14 @@ from profilo.models import Studente
 from .models import *
 from .forms import CreaTragittoForm, CercaPassaggioForm
 
+from itertools import chain
+
 from django.shortcuts import render, redirect
 from django.views.generic.list import ListView
 from django.views import View
 from django.views.generic.edit import FormView, CreateView, DeleteView, UpdateView
+
+from django.http import HttpResponseForbidden
 
 class AggiungiPosizione(View):
     def get(self, request):
@@ -57,10 +61,22 @@ class EliminaPosizione(DeleteView):
     template_name = "elimina_posizione.html"
     success_url = "/posizioni"
 
+    def post(self, request, *args, **kwargs):
+        self.object = self.get_object()
+        if self.object.studente == Studente.objects.get(utente=request.user):
+            return super().post(request, *args, **kwargs)
+        return HttpResponseForbidden()
+
 class EliminaTragitto(DeleteView):
     model = Tragitto
     template_name = "elimina_tragitto.html"
     success_url = "/tragitti"
+
+    def post(self, request, *args, **kwargs):
+        self.object = self.get_object()
+        if self.object.studente == Studente.objects.get(utente=request.user):
+            return super().post(request, *args, **kwargs)
+        return HttpResponseForbidden()
 
 class Mappa(View):
     def get(self, request):
@@ -94,7 +110,9 @@ class Cerca(View):
         if form.is_valid():
             cleaned_data = form.cleaned_data
             if cleaned_data["data"]:
-                tragitti = tragitti.filter(data=cleaned_data["data"])
+                giorno_settimana = Giorno.objects.get(id=cleaned_data["data"].weekday()+1)
+                tragitti = list(chain(tragitti.objects.filter(giorni=giorno_settimana), tragitti.filter(data=cleaned_data["data"])))
+
             if cleaned_data["ora"]:
                 limite_inferiore = cleaned_data["data"]-cleaned_data["delta_minuti"]
                 limite_superiore = cleaned_data["data"]+cleaned_data["delta_minuti"]

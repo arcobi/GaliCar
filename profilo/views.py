@@ -18,6 +18,7 @@ from datetime import datetime, timedelta
 from random import choice
 import string
 
+from django.http import HttpResponseForbidden
 
 ## TODO:
 #  implementa visualizzazione profilo (proprio e altruo)
@@ -57,8 +58,10 @@ class PrimoAccesso(ModelFormWidgetMixin, UpdateView):
     }
     def form_valid(self, form):
         self.object.primo_accesso = True
-        self.object.save()
         studente = Studente.objects.get(utente=self.request.user)
+        if not studente.id == self.kwargs['pk']:
+            return HttpResponseForbidden()
+        self.object.save()
         codice =  "".join(choice(string.ascii_letters) for x in range(8)).capitalize()
         VerificaEmail.objects.create(studente=studente, codice=codice)
         #SEND MAIL

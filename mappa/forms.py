@@ -37,6 +37,8 @@ class CreaTragittoForm(forms.ModelForm):
             raise forms.ValidationError("Partenza e arrivo non possono essere la stessa posizione")
         if not (bool(cleaned_data.get("giorni")) or bool(cleaned_data.get("data"))):
             raise forms.ValidationError("Per favore immetti o i giorni della settimana o la data")
+        if cleaned_data.get("orario_partenza") > cleaned_data.get("orario_arrivo"):
+            raise forms.ValidationError("La partenza non può essere prima dell'arrivo")
         return cleaned_data
 
 posizioni = Posizione.objects.all()
