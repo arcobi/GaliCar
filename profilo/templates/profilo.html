@@ -5,7 +5,9 @@
         <p>
       eta: {{object.eta}} anni, classe {{object.classe}}{{object.sezione}}
         </p>
+        {% if object.foto_profilo %}
         <img src="{{ object.foto_profilo.url }}" alt="...">
+        {% endif %}
     {% if object.email_confermata == False and studente != None %}
     <a href="/accounts/registration/{{object.id}}">Verifica Mail</a>
     {% endif %}
