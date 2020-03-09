@@ -3,11 +3,6 @@ from django.db import models
 from django.contrib.auth.models import User
 from django.core.validators import MaxValueValidator, MinValueValidator
 
-#TODO:
-#studente -> posizioni
-#studente -> tragitti
-#NOTIFICHE
-
 
 class Studente(models.Model):
     utente = models.ForeignKey('auth.User', on_delete=models.CASCADE)

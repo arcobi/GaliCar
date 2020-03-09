@@ -97,7 +97,7 @@ def e_contenuto(x, y, pa_x, pa_y, ar_x, ar_y, delta):
     x_km = x / lat_constant
     pa_y_km = pa_y / lon_constant
     ar_y_km = ar_y / lon_constant
-    y_km = y /lon_constant
+    y_km = y / lon_constant
     return distanza(x_km, y_km, pa_x_km, pa_y_km) + distanza(x_km, y_km, ar_x_km, ar_y_km) <= distanza(ar_x_km, ar_y_km, pa_x_km, pa_y_km) + delta + 3
 
 class Cerca(View):
@@ -112,7 +112,6 @@ class Cerca(View):
             if cleaned_data["data"]:
                 giorno_settimana = Giorno.objects.get(id=cleaned_data["data"].weekday()+1)
                 tragitti = list(chain(tragitti.objects.filter(giorni=giorno_settimana), tragitti.filter(data=cleaned_data["data"])))
-
             if cleaned_data["ora"]:
                 limite_inferiore = cleaned_data["data"]-cleaned_data["delta_minuti"]
                 limite_superiore = cleaned_data["data"]+cleaned_data["delta_minuti"]

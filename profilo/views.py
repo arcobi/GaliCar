@@ -20,12 +20,6 @@ import string
 
 from django.http import HttpResponseForbidden
 
-## TODO:
-#  implementa visualizzazione profilo (proprio e altruo)
-#  implementa cambiamento di impostazioni
-#  implementa richieste di contatto
-#  models: studente, richieste di contatto
-#  send mail
 
 class ModelFormWidgetMixin(object):
     def get_form_class(self):
