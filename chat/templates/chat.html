@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<table class="uk-table uk-table-striped">
+<tr>
+    <th class="uk-table-expand">Studente</th>
+    <th class="uk-table-shrink"></th>
+</tr>
+
+{% for object in object_list %}
+<tr>
+<td>
+{% if object.studente_1 == student %}
+    {{object.studente_2}}
+{% elif object.studente_2 == student %}
+    {{object.studente_1}}
+{% endif %}
+</td>
+<td>
+{% if object.studente_1 == student %}
+    <a class="uk-button-primary" href="chat/{{object.studente_2.id}}"><span uk-icon="icon:  chevron-right; ratio: 2"></span></a>
+{% elif object.studente_2 == student %}
+    <a class="uk-button-primary" href="chat/{{object.studente_1.id}}"><span uk-icon="icon:  chevron-right; ratio: 2"></span></a>
+{% endif %}
+</td>
+</tr>
+{% empty %}
+
+<tr><td>Non hai iniziato una chat con nessuno. Cerca nuove persone nella mappa</td></tr>
+
+{% endfor %}
+</table>
+
+{% endblock %}

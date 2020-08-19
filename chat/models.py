@@ -7,6 +7,7 @@ class Chat(models.Model):
     blocked = models.BooleanField(default=False)
 
 class Messaggio(models.Model):
+    indice = models.IntegerField()
     testo = models.CharField(max_length=140)
     studente = models.ForeignKey(Studente, on_delete=models.CASCADE)
     data = models.DateTimeField(auto_now_add=True)

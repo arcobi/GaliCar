@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+* {
+  font-family: 'Avenir';
+}
+.bubbleWrapper {
+	padding: 10px 10px;
+	display: flex;
+	justify-content: flex-end;
+	flex-direction: column;
+	align-self: flex-end;
+  color: #fff;
+}
+.inlineContainer {
+  display: inline-flex;
+}
+.inlineContainer.own {
+  flex-direction: row-reverse;
+}
+.inlineIcon {
+  width:20px;
+  object-fit: contain;
+}
+.ownBubble {
+	min-width: 60px;
+	max-width: 700px;
+	padding: 14px 18px;
+  margin: 6px 8px;
+	background-color: #5b5377;
+	border-radius: 16px 16px 0 16px;
+	border: 1px solid #443f56;
+ 
+}
+.otherBubble {
+	min-width: 60px;
+	max-width: 700px;
+	padding: 14px 18px;
+  margin: 6px 8px;
+	background-color: #6C8EA4;
+	border-radius: 16px 16px 16px 0;
+	border: 1px solid #54788e;
+  
+}
+.own {
+	align-self: flex-end;
+}
+.other {
+	align-self: flex-start;
+}
+span.own,
+span.other{
+  font-size: 14px;
+  color: grey;
+}
+</style>
+
+{% for messaggio in messaggi %}
+
+<div class="bubbleWrapper">
+    <div class="inlineContainer">
+			<img class="inlineIcon" src="https://cdn1.iconfinder.com/data/icons/ninja-things-1/1772/ninja-simple-512.png">
+			<div class="otherBubble {% if messaggio.studente == stuente %}own{% else %}other{% endif %}">
+				{{messaggio.testo}}
+			</div>
+		</div><span class="{% if messaggio.studente == stuente %}own{% else %}other{% endif %}">{{messaggio.data.time}}</span>
+</div>
+
+{% empty %}
+
+<h3>Non ci sono ancora messaggi, prova a mandarne uno</h3>
+
+{% endfor %}
+<div>
+    <form class="uk-grid">
+    <div class="uk-width-4-5">
+        <input class="uk-input"></input>
+    </div>
+    <div class="uk-width-1-5">
+        <button class="uk-button uk-button-primary">Invia</button>
+    </div>
+    </form>
+</div>
+{% endblock %}

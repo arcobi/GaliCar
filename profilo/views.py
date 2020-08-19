@@ -28,7 +28,7 @@ class ModelFormWidgetMixin(object):
 class ProprioProfilo(View):
     def get(self, request):
         studente = Studente.objects.get(utente=request.user)
-        return render(request, "profilo.html", {"object": studente})
+        return render(request, "profilo.html", {"object": studente, "proprio_profilo": True})
 
 class Profilo(DetailView):
     template_name = "profilo.html"

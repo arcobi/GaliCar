@@ -1,3 +1,5 @@
+#from chat.models import *
+
 async def websocket_application(scope, receive, send):
     while True:
         event = await receive()
@@ -11,6 +13,7 @@ async def websocket_application(scope, receive, send):
             break
 
         if event['type'] == 'websocket.receive':
+            print(event)
             if event['text'] == 'ping':
                 await send({
                     'type': 'websocket.send',

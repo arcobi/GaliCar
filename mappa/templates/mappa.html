@@ -36,6 +36,15 @@
     var marker = L.marker([{{tragitto.partenza.lat|convert_number}}, {{tragitto.partenza.lon|convert_number}}], {
 }).addTo(mymap);
 marker.bindPopup("Va verso {{tragitto.arrivo|reduce}}<br><a href='/profilo/{{tragitto.studente.id}}'>Contatta</a> (ora partenza: {{tragitto.orario_partenza}})");
+    var latlngs = [
+                [{{tragitto.partenza.lat|convert_number}}, {{tragitto.partenza.lon|convert_number}}],
+                [{{tragitto.arrivo.lat|convert_number}}, {{tragitto.arrivo.lon|convert_number}}]
+                ]
+    var path = L.polyline(latlngs, {color: "red"}).addTo(mymap)
+
+    var marker_arrivo = L.marker([{{tragitto.arrivo.lat|convert_number}}, {{tragitto.arrivo.lon|convert_number}}], {color: "green"
+}).addTo(mymap);
+    marker_arrivo.bindPopup("Arriva da {{tragitto.partenza|reduce}}<br><a href='/profilo/{{tragitto.studente.id}}'>Contatta</a> (ora partenza: {{tragitto.orario_partenza}})");
     {% endfor %}
   </script>
 
