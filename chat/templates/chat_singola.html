@@ -1,6 +1,9 @@
 {% extends 'base.html' %}
 
+
+
 {% block content %}
+
 
 <style>
 * {
@@ -70,17 +73,88 @@ span.other{
 
 {% empty %}
 
-<h3>Non ci sono ancora messaggi, prova a mandarne uno</h3>
+<h5>Non ci sono ancora messaggi, prova a mandarne uno</h5>
 
 {% endfor %}
-<div>
-    <form class="uk-grid">
-    <div class="uk-width-4-5">
-        <input class="uk-input"></input>
-    </div>
-    <div class="uk-width-1-5">
-        <button class="uk-button uk-button-primary">Invia</button>
-    </div>
-    </form>
+
+<style>
+$primary: #79C7C5;
+$secondary: #A1E2D9;
+	.right {
+		float: right;
+	}
+	.barra {
+		display: inline-block;
+		height: 50px;
+		font-size: 30px;
+		width: 80%;
+		border-radius: 25px;
+		margin-left: 5px;
+		margin-bottom: 5px;
+	}
+	.fixed-bar {
+		position: fixed;
+		bottom: 0px;
+		width: 90%;
+		
+	}
+	.bottone {
+		border-width: 0px;
+		border-radius: 50%;
+		height: 50px;
+		width: 50px;
+		background-color: rgb(62, 136, 233);
+		color: white;
+		text-align: center;
+	}
+	.bottom-bar {
+		background-color: rgb(235, 244, 248);
+  position: absolute;
+  width: 100%;
+  height: 55px;
+  bottom: 0;
+  border-radius: 0 0 10px 10px;
+}
+input {
+  padding: 7px;
+  width: 74%;
+  left: 5%;
+  position: absolute;
+  border: 0;
+  top: 13px;
+  background: $white;
+  color: #79C7C5;
+
+}
+
+
+input:focus {
+  color: $dark;
+  outline: 0;
+}
+
+button {
+  position: absolute;
+  border: 0;
+  font-size: 1em;
+  top:  19px;
+  opacity: 0.8;
+  right: 17px;
+  cursor: pointer;
+  outline: 0;
+  &:hover {
+    transform: scale(1.1);
+    transition: all .3s ease-in-out;
+    color: #79C7C5;
+  }
+}
+
+</style>
 </div>
+<div class="bottom-bar">
+      <div class="chat">
+        <input type="text" placeholder="Scrivi un messaggio" />
+        <button type="submit"><span class="uk-margin-small-right" uk-icon="icon: check"></span></button>
+      </div>
+    </div>
 {% endblock %}
