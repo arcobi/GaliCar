@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     'comunicazioni',
     'mappa',
     'profilo',
+    'channels',
 ]
 
 MIDDLEWARE = [
@@ -84,6 +85,15 @@ DATABASES = {
         'ENGINE': 'django.db.backends.sqlite3',
         'NAME': os.path.join(BASE_DIR, 'db.sqlite3'),
     }
+}
+
+CHANNEL_LAYERS = {
+    "default": {
+        "BACKEND": "channels_redis.core.RedisChannelLayer",
+        "CONFIG": {
+            "hosts": [("localhost", 6379)], #change
+        },
+    },
 }
 
 
@@ -132,6 +142,7 @@ STATICFILES_DIRS = (
 STATIC_ROOT = os.path.join(os.path.dirname(BASE_DIR), "static")
 MEDIA_ROOT = os.path.join(os.path.dirname(BASE_DIR), "media")
 
+ASGI_APPLICATION = "GaliCar.routing.application"
 
 
 LOGIN_REDIRECT_URL = '/'

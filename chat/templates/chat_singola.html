@@ -153,8 +153,44 @@ button {
 </div>
 <div class="bottom-bar">
       <div class="chat">
-        <input type="text" placeholder="Scrivi un messaggio" />
-        <button type="submit"><span class="uk-margin-small-right" uk-icon="icon: check"></span></button>
+        <input type="text" placeholder="Scrivi un messaggio" id="message"/>
+		<button type="submit" id="sendmessage"><span class="uk-margin-small-right" uk-icon="icon: check"></span></button>
       </div>
     </div>
+
+
+<script>
+	var wsStart = 'ws://'
+	if (window.location.protocol == "https") {
+  		wsStart = 'wss://'
+	}
+	var endpoint = wsStart + window.location.host + window.location.pathname
+	var socket = new WebSocket(endpoint)
+	
+	socket.onmessage = function(e) {
+	console.log("message", e)
+	}
+
+	socket.onopen = function(e) {
+	console.log("open", e)
+
+	}
+
+	socket.onerror = function(e) {
+	console.log("error", e)
+	}
+
+	socket.onclose = function(e) {
+	console.log("close", e)
+	}
+
+	$(document).ready(function() {
+		$("#sendmessage").click(function () {
+			var input = $("#message")
+			socket.send(JSON.stringify({"message_text": input.val()}));
+			input.val("");
+		});
+	});
+
+</script>
 {% endblock %}
