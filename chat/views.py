@@ -30,6 +30,8 @@ class ChatView(View):
     def get(self, request, id):
         studente1 = Studente.objects.get(utente=self.request.user)
         studente2 = Studente.objects.get(id=id)
+        if studente1 == studente2:
+            return redirect("/")
         chat = Chat.objects.filter(studente_1=studente1, studente_2=studente2)
         if chat.count() == 0:
             chat = Chat.objects.filter(studente_2=studente1, studente_1=studente2)
