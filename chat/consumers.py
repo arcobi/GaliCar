@@ -49,7 +49,7 @@ class ChatConsumer(AsyncConsumer):
         json_response = json.dumps({
                                     "text": message.testo,
                                     "sent_by": message.studente.utente.username,
-                                    "date": str(message.data)
+                                    "date": str(message.data.time())
                                     })
         return json_response
     @database_sync_to_async

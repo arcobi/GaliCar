@@ -19,7 +19,7 @@ class Studente(models.Model):
     primo_accesso = models.BooleanField(default=False)
     email_confermata = models.BooleanField(default=False)
 
-    foto_profilo = models.ImageField(null=True, blank=True, upload_to="foto_profilo",)
+    foto_profilo = models.ImageField(null=True, blank=True, upload_to="foto_profilo", default="default.png")
 
      #notifiche
 

@@ -40,4 +40,4 @@ class ChatView(View):
         else:
             chat = chat.first()
         messaggi = Messaggio.objects.filter(chat=chat).order_by("indice")[:20]
-        return render(request, "chat_singola.html", {"chat": chat, "messaggi": messaggi, "studente": Studente.objects.get(utente=self.request.user)})
+        return render(request, "chat_singola.html", {"chat": chat, "messaggi": messaggi, "studente": Studente.objects.get(utente=self.request.user), "pfp": studente2.foto_profilo})
