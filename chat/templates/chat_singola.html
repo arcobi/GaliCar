@@ -152,11 +152,10 @@ span.other{
 		nuovo_messaggio = `
 			<div class="bubbleWrapper">
     			<div class="inlineContainer">
-					<img class="inlineIcon" src="https://cdn1.iconfinder.com/data/icons/ninja-things-1/1772/ninja-simple-512.png">
-			<div class="otherBubble own">
+			<div class="ownBubble own">
 				` + text + `
 			</div>
-		</div><span class="own">` + date + `</span>
+		</div><span class="own">` + date.substring(0,7) + `</span>
 </div>	
 		`
 	} else {
@@ -167,7 +166,7 @@ span.other{
 			<div class="otherBubble other">
 				` + text + `
 			</div>
-		</div><span class="other">` + date + `</span>
+		</div><span class="other">` + date.substring(0,7) + `</span>
 </div>	
 		`
 

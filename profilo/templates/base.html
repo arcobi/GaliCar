@@ -17,7 +17,7 @@
                 <ul class="uk-navbar-nav">
                     <li><a href="/mappa">Mappa</a></li>
                     <li><a href="/cerca">Cerca</a></li>
-                    <li><a href="/chat">Chat</a></li>
+                    <li><a href="/chat">Chat {% if notification_count > 0 %}  <span class="uk-badge">{{notification_count}}</span>{% endif %}</a></li>
                     <li  class="uk-active">
                         <a>Profilo</a>
                         <div class="uk-navbar-dropdown">

@@ -15,4 +15,6 @@ from profilo.models import *
 
 class Home(View):
     def get(self, request):
-        return render(request, "home.html", {"studente": Studente.objects.get(utente=self.request.user)})
+        studente = Studente.objects.get(utente=request.user)
+        notifiche = Notification.objects.filter(user=studente, seen=False)
+        return render(request, "home.html", {"studente": Studente.objects.get(utente=self.request.user), "notifiche": notifiche, "conferma_mail": studente.email_confermata})

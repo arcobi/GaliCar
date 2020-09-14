@@ -12,16 +12,16 @@
 <tr>
 <td>
 {% if object.studente_1 == student %}
-    {{object.studente_2}}
+    {{object.studente_2.utente.username}}
 {% elif object.studente_2 == student %}
-    {{object.studente_1}}
+    {{object.studente_1.utente.userame}}
 {% endif %}
 </td>
 <td>
 {% if object.studente_1 == student %}
-    <a class="uk-button-primary" href="chat/{{object.studente_2.id}}"><span uk-icon="icon:  chevron-right; ratio: 1"></span></a>
+    <a class="uk-button-primary uk-button" href="chat/{{object.studente_2.id}}">Vai alla chat</a>
 {% elif object.studente_2 == student %}
-    <a class="uk-button-primary" href="chat/{{object.studente_1.id}}"><span uk-icon="icon:  chevron-right; ratio: 1"></span></a>
+    <a class="uk-button-primary  uk-button" href="chat/{{object.studente_1.id}}">Vai alla  chat</a>
 {% endif %}
 </td>
 </tr>

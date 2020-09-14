@@ -6,6 +6,8 @@ from profilo.models import Studente
 from .models import *
 from .forms import CreaTragittoForm, CercaPassaggioForm
 
+from datetime import date
+
 from itertools import chain
 
 from django.shortcuts import render, redirect
@@ -80,10 +82,11 @@ class EliminaTragitto(DeleteView):
 
 class Mappa(View):
     def get(self, request):
-        tragitti = Tragitto.objects.all()
+        today = date.today()
+        tragitti = Tragitto.objects.filter(orario_arrivo__year=today.year, orario_arrivo__month=today.month, orario_arrivo__day=today.day)
         if tragitti.count() == 0:
             return redirect("/cerca")
-        return render(request, "mappa.html", {"tragitti": tragitti})
+        return render(request, "mappa.html", {"tragitti": tragitti, "today": True})
 
 def distanza(x1, y1, x2, y2):
     return math.sqrt((x1-x2)**2 + (y1-y2)**2)

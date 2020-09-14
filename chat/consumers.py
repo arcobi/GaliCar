@@ -8,7 +8,7 @@ from channels.db import database_sync_to_async
 from django.contrib.auth.models import User
 
 from .models import Chat, Messaggio
-from profilo.models import Studente
+from profilo.models import Studente, Notification
 
 
 class ChatConsumer(AsyncConsumer):
@@ -29,7 +29,7 @@ class ChatConsumer(AsyncConsumer):
         user = self.scope["user"]
         message_text = json.loads(event["text"])["message_text"]
         chat_id = await self.get_chat_id(user, self.scope["url_route"]["kwargs"]["id"])
-        message = await self.add_message(chat_id, user, message_text)
+        message = await self.add_message(chat_id, user, message_text, chat_id)
         json_response = await self.get_json_response(message)
         await self.channel_layer.group_send(
             self.group_name,
@@ -53,10 +53,17 @@ class ChatConsumer(AsyncConsumer):
                                     })
         return json_response
     @database_sync_to_async
-    def add_message(self, chat_id, sender, text):
+    def add_message(self, chat_id, sender, text, id):
         chat_obj = Chat.objects.get(id=chat_id)
         indice = chat_obj.get_next_index()
-        messaggio = Messaggio.objects.create(indice=indice, testo=text, studente=Studente.objects.get(utente=sender), chat=chat_obj)
+        sender_obj = Studente.objects.get(utente=sender),
+        messaggio = Messaggio.objects.create(indice=indice, testo=text, studente=sender_obj, chat=chat_obj)
+        notification_text = "Nuovo messaggio da %s" % sender
+        notification_link = "/chat/%d" % id
+        if sender_obj == chat_obj.studente_2:
+            notification = Notification.objects.create(text=notification_text, redirect_url=notification_link, user=chat_obj.studente_1)
+        if sender_obj == chat_obj.studente_1:
+            notification = Notification.objects.create(text=notification_text, redirect_url=notification_link, user=chat_obj.studente_2)
         return messaggio
 
     @database_sync_to_async
@@ -72,4 +79,3 @@ class ChatConsumer(AsyncConsumer):
     async def websocket_disconnect(self, event):
         pass
 
-    

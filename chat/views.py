@@ -39,5 +39,9 @@ class ChatView(View):
             chat = Chat.objects.create(studente_1=studente1, studente_2=studente2)
         else:
             chat = chat.first()
-        messaggi = Messaggio.objects.filter(chat=chat).order_by("indice")[:20]
+        messaggi = Messaggio.objects.filter(chat=chat).order_by("indice")[:40]
+        for messaggio in messaggi:
+            if messaggio.visto is False and messaggio.studente == studente2:
+                messaggio.visto = True
+                messaggio.save()
         return render(request, "chat_singola.html", {"chat": chat, "messaggi": messaggi, "studente": Studente.objects.get(utente=self.request.user), "pfp": studente2.foto_profilo})
