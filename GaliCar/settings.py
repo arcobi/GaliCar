@@ -71,6 +71,9 @@ TEMPLATES = [
                 'django.contrib.messages.context_processors.messages',
                 'chat.context_processor.notification_count',
             ],
+            'libraries': {
+                "get_notification_count": "chat.templatetags.notifications"
+            }
         },
     },
 ]

@@ -1,5 +1,7 @@
 {% extends 'base.html' %}
 
+{% load notifications %}
+
 {% block content %}
 
 <table class="uk-table uk-table-striped">
@@ -12,7 +14,7 @@
 <tr>
 <td>
 {% if object.studente_1 == student %}
-    {{object.studente_2.utente.username}}
+    {{object.studente_2.utente.username}} {% get_notification_count student object %}
 {% elif object.studente_2 == student %}
     {{object.studente_1.utente.userame}}
 {% endif %}
