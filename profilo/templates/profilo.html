@@ -24,14 +24,11 @@ height: 100px;
             </div>
         </div>
     </div>
-    <div class="uk-card-body">
-        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.</p>
-    </div>
-     {% if proprio_profilo %}
+    {% if proprio_profilo %}
     <div class="uk-card-footer">
         <a href="/chat" class="uk-button uk-button-primary uk-margin-left uk-margin-bottom">Chat</a>
-        <a href="#" class="uk-button uk-button-secondary  uk-margin-left uk-margin-bottom">Modifica descrizione</a>
-        <a href="/aggiungi/foto_profilo/{{object.id}}" class="uk-button uk-button-default  uk-margin-left uk-margin-bottom">Cambia immagine profilo</a>
+        <a href="/aggiungi/foto_profilo/{{object.id}}" class="uk-button uk-button-default uk-margin-left uk-margin-bottom">Cambia immagine profilo</a>
+        <a href="/accounts/password_change" class="uk-button uk-button-secondary uk-margin-left uk-margin-bottom">Cambia password</a>
     </div>
     {% else %}
     <div class="uk-card-footer">
@@ -41,13 +38,16 @@ height: 100px;
 
 </div>
 
-    {% if object.email_confermata == False and studente != None %}
-    <a href="/accounts/registration/{{object.id}}">Verifica Mail</a>
+    {% if proprio_profilo %}
+      {% if object.email_confermata == False %}
+      <div class="uk-margin-top">
+        <a href="/accounts/registration/{{object.id}}" class="uk-button uk-button-default">Verifica Mail</a>
+      </div>
+      {% endif %}
+      <div class="uk-margin-top">
+        <p>Gestisci i tuoi tragitti</p>
+        <a href="/tragitti" class="uk-button uk-button-primary uk-margin-left">Tragitti</a>
+        <a href="/posizioni" class="uk-button uk-button-secondary uk-margin-left">Posizioni</a>
+      </div>
     {% endif %}
-    <p>Gestisci i tuoi tragitti</p>
-          <a href="/tragitti" class="uk-button uk-button-primary uk-margin-left">Tragitti</a>
-          <a href="/posizioni" class="uk-button uk-button-secondary uk-margin-left">Posizioni</a>
-          <a href="/impostazioni" class="uk-button uk-button-secondary uk-margin-left">Impostazioni</a>
-    </div>
-</div>
 {% endblock %}

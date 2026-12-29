@@ -24,13 +24,15 @@
                         <div class="uk-navbar-dropdown">
                             <ul class="uk-nav uk-navbar-dropdown-nav">
                               <li><a href="/profilo">Profilo</a></li>
-                                <li><a href="#">Privacy</a></li>
+                                <li><a href="/posizioni">Posizioni</a></li>
+                                <li><a href="/tragitti">Tragitti</a></li>
                                 <li class="uk-nav-divider"></li>
-                                <li><a href="#">Sviluppatori</a></li>
-                                <li><a href="#">Changelog</a></li>
-                                <li class="uk-nav-divider"></li>
-                                <li><a href="/staff">Parla con lo staff</a></li>
-                                
+                                <li>
+                                    <form method="post" action="/accounts/logout" style="margin:0;">
+                                        {% csrf_token %}
+                                        <button type="submit" class="uk-button uk-button-link uk-padding-remove">Logout</button>
+                                    </form>
+                                </li>
                             </ul>
                         </div>
                     </li>

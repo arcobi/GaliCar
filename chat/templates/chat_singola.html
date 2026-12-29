@@ -1,9 +1,6 @@
 {% extends 'base.html' %}
 
-
-
 {% block content %}
-
 
 <style>
 * {
@@ -44,7 +41,6 @@
 	background-color: #6C8EA4;
 	border-radius: 16px 16px 16px 0;
 	border: 1px solid #54788e;
-  
 }
 .own {
 	align-self: flex-end;
@@ -57,48 +53,19 @@ span.other{
   font-size: 14px;
   color: grey;
 }
-</style>
-<div id="messaggi_div">
-{% for messaggio in messaggi %}
-
-<div class="bubbleWrapper">
-    <div class="inlineContainer">
-	{% if messaggio.studente.utente.username == studente.utente.username %}{% else %}
-			<img class="inlineIcon" src="https://cdn1.iconfinder.com/data/icons/ninja-things-1/1772/ninja-simple-512.png">
-			 {% endif %}
-			<div class="{% if messaggio.studente.utente.username == studente.utente.username %}own{% else %}other{% endif %}Bubble{% if messaggio.studente.utente.username == studente.utente.username %} own{% else %} other{% endif %}">
-				{{messaggio.testo}}
-			</div>
-		</div><span class="{% if messaggio.studente == studente %}own{% else %}other{% endif %}">{{messaggio.data.time}}</span>
-</div>
-
-{% empty %}
-
-<h5>Non ci sono ancora messaggi, prova a mandarne uno</h5>
-
-{% endfor %}
-</div>
-<style>
-
-
-	.bottom-bar {
-		background-color: rgb(240, 230, 220);
+.bottom-bar {
+  background-color: rgb(240, 230, 220);
   position: fixed;
   width: 100%;
+  left: 0;
   height: 55px;
   bottom: 0;
   border-radius: 0 0 10px 10px;
 }
-
-.bar {
-	wdith: 90%;
-}
-
 .message-bar {
 	display: inline-block;
 	margin-top: 10px;
 	width: 70%;
-	
 }
 #message {
 	margin-left: 6px;
@@ -109,94 +76,92 @@ span.other{
 	position: absolute;
 	right: 6px;
 }
-
 </style>
 
-
-<br>
-<br>
-<br>
-
-
+<div id="messaggi_div">
+{% for messaggio in messaggi %}
+<div class="bubbleWrapper">
+    <div class="inlineContainer">
+	{% if messaggio.studente.utente.username != studente.utente.username %}
+			<img class="inlineIcon" src="https://cdn1.iconfinder.com/data/icons/ninja-things-1/1772/ninja-simple-512.png">
+	{% endif %}
+			<div class="{% if messaggio.studente.utente.username == studente.utente.username %}ownBubble own{% else %}otherBubble other{% endif %}">
+				{{messaggio.testo}}
+			</div>
+		</div><span class="{% if messaggio.studente == studente %}own{% else %}other{% endif %}">{{messaggio.data|time:"H:i:s"}}</span>
+</div>
+{% empty %}
+<h5 id="empty-chat">Non ci sono ancora messaggi, prova a mandarne uno</h5>
+{% endfor %}
 </div>
 
+<br><br><br>
+
 <div class="bottom-bar">
-<div  id="bar" uk-grid>
+  <div id="bar" uk-grid>
 	  <div class="message-bar">
-        <input type="text" placeholder="Scrivi un messaggio..." id="message" class="uk-input"/>
+      <input type="text" placeholder="Scrivi un messaggio..." id="message" class="uk-input"/>
 		</div>
 		<div class="button">
-		<button type="submit" id="sendmessage" class="uk-button uk-button-primary">Invia</button>
+		  <button type="submit" id="sendmessage" class="uk-button uk-button-primary">Invia</button>
 		</div>
-      </div>
-    </div>
-	</div>
-
+  </div>
+</div>
 
 <script>
 	var wsStart = 'ws://'
-	if (window.location.protocol == "https") {
+	if (window.location.protocol == "https:") {
   		wsStart = 'wss://'
 	}
 	var endpoint = wsStart + window.location.host + window.location.pathname
 	var socket = new WebSocket(endpoint)
-	
+	var currentUser = "{{studente.utente.username|escapejs}}"
+
 	socket.onmessage = function(e) {
-	var response = JSON.parse(e.data)
-	var text = response.text
-	var sent_by = response.sent_by
-	var date = response.date
-	console.log(text, sent_by, date)
-	var nuovo_messaggio = ""
-	if (sent_by == "{{studente.utente.username}}") {
-		nuovo_messaggio = `
-			<div class="bubbleWrapper">
-    			<div class="inlineContainer">
-			<div class="ownBubble own">
-				` + text + `
-			</div>
-		</div><span class="own">` + date.substring(0,7) + `</span>
-</div>	
-		`
-	} else {
-		nuovo_messaggio =  `
-			<div class="bubbleWrapper">
-    			<div class="inlineContainer">
-					<img class="inlineIcon" src="https://cdn1.iconfinder.com/data/icons/ninja-things-1/1772/ninja-simple-512.png">
-			<div class="otherBubble other">
-				` + text + `
-			</div>
-		</div><span class="other">` + date.substring(0,7) + `</span>
-</div>	
-		`
+		var response = JSON.parse(e.data)
+		var isOwn = response.sent_by == currentUser
+		$("#empty-chat").remove()
 
-	}
-	$("#messaggi_div").html($("#messaggi_div").html() + nuovo_messaggio);
-	window.scrollTo(0,document.body.scrollHeight);
-
-	}
-
-	socket.onopen = function(e) {
-	console.log("open", e)
-
+		var wrapper = $('<div class="bubbleWrapper"></div>')
+		var inline = $('<div class="inlineContainer"></div>')
+		if (!isOwn) {
+			inline.append('<img class="inlineIcon" src="https://cdn1.iconfinder.com/data/icons/ninja-things-1/1772/ninja-simple-512.png">')
+		}
+		var bubble = $('<div></div>')
+			.addClass(isOwn ? 'ownBubble own' : 'otherBubble other')
+			.text(response.text)
+		inline.append(bubble)
+		wrapper.append(inline)
+		wrapper.append($('<span></span>').addClass(isOwn ? 'own' : 'other').text(response.date))
+		$("#messaggi_div").append(wrapper)
+		window.scrollTo(0, document.body.scrollHeight)
 	}
 
 	socket.onerror = function(e) {
-	console.log("error", e)
+		console.log("error", e)
 	}
 
 	socket.onclose = function(e) {
-	console.log("close", e)
+		console.log("close", e)
+	}
+
+	function sendCurrentMessage() {
+		var input = $("#message")
+		var text = input.val().trim()
+		if (!text) return
+		socket.send(JSON.stringify({"message_text": text}))
+		input.val("")
 	}
 
 	$(document).ready(function() {
-		window.scrollTo(0,document.body.scrollHeight);
-		$("#sendmessage").click(function () {
-			var input = $("#message")
-			socket.send(JSON.stringify({"message_text": input.val()}));
-			input.val("");
-		});
-	});
-
+		window.scrollTo(0, document.body.scrollHeight)
+		$("#sendmessage").click(sendCurrentMessage)
+		$("#message").keydown(function(e) {
+			if (e.key === "Enter") {
+				e.preventDefault()
+				sendCurrentMessage()
+			}
+		})
+	})
 </script>
 {% endblock %}

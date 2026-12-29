@@ -16,14 +16,14 @@
 {% if object.studente_1 == student %}
     {{object.studente_2.utente.username}} {% get_notification_count student object %}
 {% elif object.studente_2 == student %}
-    {{object.studente_1.utente.userame}}
+    {{object.studente_1.utente.username}} {% get_notification_count student object %}
 {% endif %}
 </td>
 <td>
 {% if object.studente_1 == student %}
-    <a class="uk-button-primary uk-button" href="chat/{{object.studente_2.id}}">Vai alla chat</a>
+    <a class="uk-button-primary uk-button" href="/chat/{{object.studente_2.id}}">Vai alla chat</a>
 {% elif object.studente_2 == student %}
-    <a class="uk-button-primary  uk-button" href="chat/{{object.studente_1.id}}">Vai alla  chat</a>
+    <a class="uk-button-primary uk-button" href="/chat/{{object.studente_1.id}}">Vai alla chat</a>
 {% endif %}
 </td>
 </tr>

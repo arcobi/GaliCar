@@ -9,13 +9,13 @@ EXEMPTS_URLS = [settings.LOGIN_URL]
 if hasattr(settings, 'LOGIN_EXEMPT_URLS'):
     EXEMPTS_URLS += settings.LOGIN_EXEMPT_URLS
 
+
 class LoginRequiredMiddleware:
     def __init__(self, get_response):
         self.get_response = get_response
 
     def __call__(self, request):
-        response = self.get_response(request)
-        return response
+        return self.get_response(request)
 
     def process_view(self, request, view_func, view_args, view_kwargs):
         assert hasattr(request, 'user')
@@ -31,22 +31,21 @@ class StudenteExistsMiddleware:
         self.get_response = get_response
 
     def __call__(self, request):
-        response = self.get_response(request)
-        return response
+        return self.get_response(request)
 
     def process_view(self, request, view_func, view_args, view_kwargs):
         assert hasattr(request, 'user')
-        if not request.user.is_authenticated:
+        if not request.user.is_authenticated or request.path_info.startswith(('/accounts/logout', '/admin')):
             return None
-        if Studente.objects.filter(utente=request.user).count() == 0:
-            studente = Studente.objects.create(
-                                               utente=request.user,
-                                               nome=request.user.first_name,
-                                               cognome=request.user.last_name,
-                                               classe=1,
-                                               sezione="A")
-            return redirect('/accounts/registration/{}'.format(studente.id))
-        studente = Studente.objects.get(utente=request.user)
-        if studente.primo_accesso == False and "accounts/registration" not in request.path_info:
+        studente, created = Studente.objects.get_or_create(
+            utente=request.user,
+            defaults={
+                "nome": request.user.first_name,
+                "cognome": request.user.last_name,
+                "classe": 1,
+                "sezione": "A",
+            },
+        )
+        if (created or not studente.primo_accesso) and "accounts/registration" not in request.path_info:
             return redirect('/accounts/registration/{}'.format(studente.id))
         return None
